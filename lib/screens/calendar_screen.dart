@@ -330,23 +330,27 @@ class _CircleUtilityButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: AppColors.cardSurface,
-        shape: const CircleBorder(
-          side: BorderSide(color: AppColors.subtleBorder),
-        ),
-        child: InkWell(
-          onTap: onPressed,
-          customBorder: const CircleBorder(),
-          child: SizedBox(
-            width: 44,
-            height: 44,
-            child: Icon(
-              icon,
-              size: 20,
-              color: AppColors.onSurface,
+    return Semantics(
+      button: true,
+      label: tooltip,
+      child: Tooltip(
+        message: tooltip,
+        child: Material(
+          color: AppColors.cardSurface,
+          shape: const CircleBorder(
+            side: BorderSide(color: AppColors.subtleBorder),
+          ),
+          child: InkWell(
+            onTap: onPressed,
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Icon(
+                icon,
+                size: 20,
+                color: AppColors.onSurface,
+              ),
             ),
           ),
         ),
@@ -389,7 +393,7 @@ class _CalendarDayCell extends StatelessWidget {
     if (isDarkCell) {
       textColor = AppColors.onCharcoalNav;
     } else if (isOutside) {
-      textColor = AppColors.onSurfaceVariant.withValues(alpha: 0.55);
+      textColor = AppColors.onSurfaceVariant;
     } else if (hasOdalan) {
       textColor = AppColors.onSoftPeach;
     } else if (isWeekend) {

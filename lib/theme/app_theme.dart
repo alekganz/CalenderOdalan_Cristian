@@ -220,7 +220,7 @@ abstract final class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           elevation: 0,
-          backgroundColor: AppColors.terracottaCoral,
+          backgroundColor: AppColors.terracottaDeep,
           foregroundColor: AppColors.onPrimary,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.xl,

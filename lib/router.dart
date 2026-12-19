@@ -211,37 +211,42 @@ class _NavItem extends StatelessWidget {
         ? AppColors.onSurface
         : AppColors.onCharcoalNav.withValues(alpha: 0.8);
 
-    return Material(
-      color: isActive ? AppColors.cardSurface : Colors.transparent,
-      borderRadius: AppRadius.full,
-      child: InkWell(
-        onTap: onTap,
+    return Semantics(
+      button: true,
+      selected: isActive,
+      label: label,
+      child: Material(
+        color: isActive ? AppColors.cardSurface : Colors.transparent,
         borderRadius: AppRadius.full,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 18, color: foregroundColor),
-              const SizedBox(width: AppSpacing.xs),
-              Flexible(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: foregroundColor,
-                        fontWeight:
-                            isActive ? FontWeight.w600 : FontWeight.w500,
-                      ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: AppRadius.full,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.sm,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 18, color: foregroundColor),
+                const SizedBox(width: AppSpacing.xs),
+                Flexible(
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: foregroundColor,
+                          fontWeight:
+                              isActive ? FontWeight.w600 : FontWeight.w500,
+                        ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -256,23 +261,27 @@ class _AddPuraFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: 'Tambah Pura',
-      child: Material(
-        color: AppColors.terracottaCoral,
-        borderRadius: AppRadius.full,
-        elevation: 4,
-        shadowColor: Colors.black.withValues(alpha: 0.2),
-        child: InkWell(
-          onTap: onPressed,
+    return Semantics(
+      button: true,
+      label: 'Tambah Pura',
+      child: Tooltip(
+        message: 'Tambah Pura',
+        child: Material(
+          color: AppColors.terracottaCoral,
           borderRadius: AppRadius.full,
-          child: const SizedBox(
-            width: 56,
-            height: 56,
-            child: Icon(
-              Icons.add,
-              color: AppColors.onPrimary,
-              size: 26,
+          elevation: 4,
+          shadowColor: Colors.black.withValues(alpha: 0.2),
+          child: InkWell(
+            onTap: onPressed,
+            borderRadius: AppRadius.full,
+            child: const SizedBox(
+              width: 56,
+              height: 56,
+              child: Icon(
+                Icons.add,
+                color: AppColors.onPrimary,
+                size: 26,
+              ),
             ),
           ),
         ),

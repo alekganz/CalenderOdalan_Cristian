@@ -18,7 +18,7 @@ class CountdownBadge extends StatelessWidget {
     final String label;
 
     if (info.isHariIni) {
-      backgroundColor = AppColors.terracottaCoral;
+      backgroundColor = AppColors.terracottaDeep;
       textColor = AppColors.onPrimary;
       label = 'Hari Ini';
     } else if (info.sisaHari <= 14) {

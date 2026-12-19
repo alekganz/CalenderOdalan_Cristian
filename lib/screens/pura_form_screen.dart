@@ -246,11 +246,15 @@ class _PuraFormScreenState extends State<PuraFormScreen> {
                                     const SizedBox(width: AppSpacing.sm),
                                     Material(
                                       color: AppColors.softPeach,
-                                      borderRadius: AppRadius.full,
+                                      borderRadius: AppRadius.md,
                                       child: InkWell(
                                         onTap: _pickTanggalAcuan,
-                                        borderRadius: AppRadius.full,
-                                        child: Padding(
+                                        borderRadius: AppRadius.md,
+                                        child: Container(
+                                          constraints: const BoxConstraints(
+                                            minHeight: 44,
+                                          ),
+                                          alignment: Alignment.center,
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: AppSpacing.md,
                                             vertical: AppSpacing.sm,
@@ -403,7 +407,7 @@ class _PuraFormScreenState extends State<PuraFormScreen> {
                         backgroundColor: AppColors.surfaceContainerLow,
                         foregroundColor: AppColors.onSurface,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: AppRadius.full,
+                          borderRadius: AppRadius.md,
                         ),
                         padding: const EdgeInsets.symmetric(
                           vertical: AppSpacing.md + 2,
@@ -420,7 +424,7 @@ class _PuraFormScreenState extends State<PuraFormScreen> {
                         backgroundColor: AppColors.charcoalNav,
                         foregroundColor: AppColors.onCharcoalNav,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: AppRadius.full,
+                          borderRadius: AppRadius.md,
                         ),
                         padding: const EdgeInsets.symmetric(
                           vertical: AppSpacing.md + 2,

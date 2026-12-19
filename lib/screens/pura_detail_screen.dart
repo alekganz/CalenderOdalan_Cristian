@@ -252,7 +252,7 @@ class PuraDetailScreen extends StatelessWidget {
                         foregroundColor: AppColors.onSurface,
                         side: const BorderSide(color: AppColors.charcoalNav),
                         shape: const RoundedRectangleBorder(
-                          borderRadius: AppRadius.full,
+                          borderRadius: AppRadius.md,
                         ),
                         padding: const EdgeInsets.symmetric(
                           vertical: AppSpacing.md + 2,
@@ -270,7 +270,7 @@ class PuraDetailScreen extends StatelessWidget {
                         backgroundColor: AppColors.softPeach,
                         foregroundColor: AppColors.terracottaDeep,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: AppRadius.full,
+                          borderRadius: AppRadius.md,
                         ),
                         padding: const EdgeInsets.symmetric(
                           vertical: AppSpacing.md + 2,
@@ -305,20 +305,24 @@ class _CircleActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: AppColors.cardSurface,
-        shape: const CircleBorder(
-          side: BorderSide(color: AppColors.subtleBorder),
-        ),
-        child: InkWell(
-          onTap: onPressed,
-          customBorder: const CircleBorder(),
-          child: SizedBox(
-            width: 44,
-            height: 44,
-            child: Icon(icon, size: 20, color: iconColor),
+    return Semantics(
+      button: true,
+      label: tooltip,
+      child: Tooltip(
+        message: tooltip,
+        child: Material(
+          color: AppColors.cardSurface,
+          shape: const CircleBorder(
+            side: BorderSide(color: AppColors.subtleBorder),
+          ),
+          child: InkWell(
+            onTap: onPressed,
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Icon(icon, size: 20, color: iconColor),
+            ),
           ),
         ),
       ),

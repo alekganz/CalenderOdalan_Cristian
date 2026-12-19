@@ -37,18 +37,17 @@ class PuraCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Indikator aksen vertikal di sisi kiri saat odalan hari ini atau dekat.
-              Container(
-                width: 4,
-                height: 44,
-                margin: const EdgeInsets.only(right: AppSpacing.md, top: 2),
-                decoration: BoxDecoration(
-                  color: odalanInfo.isHariIni || odalanInfo.sisaHari <= 14
-                      ? AppColors.terracottaCoral
-                      : AppColors.subtleBorder,
-                  borderRadius: AppRadius.full,
+              // Penanda urgensi: hanya tampil jika odalan hari ini atau <= 14 hari lagi.
+              if (odalanInfo.isHariIni || odalanInfo.sisaHari <= 14)
+                Container(
+                  width: 4,
+                  height: 44,
+                  margin: const EdgeInsets.only(right: AppSpacing.md, top: 2),
+                  decoration: const BoxDecoration(
+                    color: AppColors.terracottaCoral,
+                    borderRadius: AppRadius.full,
+                  ),
                 ),
-              ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

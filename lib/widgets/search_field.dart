@@ -70,15 +70,15 @@ class _SearchFieldState extends State<SearchField> {
               )
             : null,
         border: const OutlineInputBorder(
-          borderRadius: AppRadius.full,
+          borderRadius: AppRadius.md,
           borderSide: BorderSide(color: AppColors.subtleBorder),
         ),
         enabledBorder: const OutlineInputBorder(
-          borderRadius: AppRadius.full,
+          borderRadius: AppRadius.md,
           borderSide: BorderSide(color: AppColors.subtleBorder),
         ),
         focusedBorder: const OutlineInputBorder(
-          borderRadius: AppRadius.full,
+          borderRadius: AppRadius.md,
           borderSide: BorderSide(color: AppColors.terracottaCoral, width: 1.5),
         ),
       ),
