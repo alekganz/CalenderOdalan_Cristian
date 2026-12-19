@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pengingat_odalan_pura/router.dart';
 import 'package:pengingat_odalan_pura/theme/app_theme.dart';
 
 class PengingatOdalanApp extends StatelessWidget {
@@ -6,15 +7,11 @@ class PengingatOdalanApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Pengingat Odalan Pura',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const Scaffold(
-        body: Center(
-          child: Text('Setup Tema Berhasil'),
-        ),
-      ),
+      routerConfig: appRouter,
     );
   }
 }

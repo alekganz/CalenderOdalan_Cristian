@@ -1,0 +1,14 @@
+import 'package:material_ui/material_ui.dart';
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('Tentang Aplikasi'),
+      ),
+    );
+  }
+}
